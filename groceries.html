@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Groceries – InstaGopher</title>
+  <meta name="description" content="Shop fresh produce, dairy, meats, bakery, and more at InstaGopher. Island-fresh groceries delivered to your door." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" id="logo-link">
+        <span class="logo-icon">🐿</span>
+        <span class="logo-text">INSTAGOPHER</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="groceries.html" class="nav-link active" id="nav-groceries">Groceries</a>
+        <a href="liquor.html" class="nav-link" id="nav-liquor">Liquor</a>
+        <a href="how-it-works.html" class="nav-link" id="nav-how">How It Works</a>
+        <a href="delivery.html" class="nav-link" id="nav-delivery">Delivery</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-bar" id="search-bar">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search island favorites..." id="search-input" />
+        </div>
+        <button class="icon-btn cart-btn" id="cart-btn" onclick="toggleCart()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn" id="user-btn">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Basket</h2>
+      <button class="cart-close" onclick="toggleCart()" id="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your basket is currently empty.</p>
+        <a href="groceries.html" class="btn-primary" onclick="toggleCart()">Start Shopping</a>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cart-total-price">$0.00</strong>
+      </div>
+      <button class="btn-primary full-width" id="checkout-btn">Checkout Now</button>
+    </div>
+  </aside>
+
+  <!-- MAIN LAYOUT -->
+  <div class="page-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Browse by Department</h3>
+      <ul class="dept-list" id="dept-list">
+        <li class="dept-item active" data-dept="produce" onclick="filterDept(this, 'produce')"><span class="dept-icon">🥦</span> Fresh Produce</li>
+        <li class="dept-item" data-dept="meats" onclick="filterDept(this, 'meats')"><span class="dept-icon">🥩</span> Premium Meats</li>
+        <li class="dept-item" data-dept="bakery" onclick="filterDept(this, 'bakery')"><span class="dept-icon">🥖</span> Bakery</li>
+        <li class="dept-item" data-dept="spirits" onclick="filterDept(this, 'spirits')"><span class="dept-icon">🍹</span> Island Spirits</li>
+        <li class="dept-item" data-dept="pantry" onclick="filterDept(this, 'pantry')"><span class="dept-icon">🧺</span> Pantry Essentials</li>
+      </ul>
+
+      <div class="refine-title">Refine Selection</div>
+      <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray);margin-bottom:8px;">PRICE RANGE</div>
+      <div class="price-range">
+        <input type="number" placeholder="$ Min" id="price-min" min="0" onchange="filterPrice()" />
+        <span>to</span>
+        <input type="number" placeholder="$ Max" id="price-max" onchange="filterPrice()" />
+      </div>
+      <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray);margin-bottom:10px;">SPECIAL OFFERS</div>
+      <label class="filter-checkbox"><input type="checkbox" id="filter-sale" onchange="applyFilters()" /><label for="filter-sale">On Sale Today</label></label>
+      <label class="filter-checkbox"><input type="checkbox" id="filter-bulk" onchange="applyFilters()" /><label for="filter-bulk">Bulk Discounts</label></label>
+      <label class="filter-checkbox"><input type="checkbox" id="filter-exclusive" onchange="applyFilters()" /><label for="filter-exclusive">Island Exclusives</label></label>
+    </aside>
+
+    <!-- PRODUCT AREA -->
+    <main class="products-area">
+      <div class="products-header">
+        <div>
+          <h1 id="dept-title">Fresh Produce</h1>
+          <p id="dept-desc">Sourced daily from local and global premium growers.</p>
+        </div>
+        <div class="sort-select">
+          Sort by
+          <select id="sort-select" onchange="sortProducts()">
+            <option value="best">Best Selling</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="load-more-wrap">
+        <button class="btn-load-more" id="load-more-btn" onclick="loadMore()">Load More Selections</button>
+        <p class="showing-text" id="showing-text">Showing 8 of 142 island-fresh products</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-icon">🐿</span><span>INSTAGOPHER</span></div>
+        <p>Delivering the finest Bahamian lifestyle right to your doorstep. From fresh local produce to premium global imports.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Service Areas</h4>
+        <a href="#">Nassau Delivery</a>
+        <a href="#">Paradise Island</a>
+        <a href="#">Contact: +1-242-820-FOOD</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin-bottom:10px;">Get island-inspired recipes and weekly deals.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Email address" id="newsletter-email" />
+          <button id="newsletter-submit">→</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:24px;color:rgba(255,255,255,.35);font-size:.78rem;border-top:1px solid rgba(255,255,255,.07);margin-top:48px;">
+      © 2024 InstaGopher. Delivering the Bahamian Lifestyle.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // ── Products Data ─────────────────────────────────
+    const PRODUCTS = [
+      { id:'p1', dept:'produce', name:'Organic Haas Avocados', price:5.49, oldPrice:8.99, img:'images/product_avocado_1775075037470.png', badge:'limited', badgeLabel:'Limited Time' },
+      { id:'p2', dept:'produce', name:'Farm Fresh Whole Milk', price:4.25, img:'images/product_milk_1775075053781.png', badge:'', badgeLabel:'' },
+      { id:'p3', dept:'produce', name:'Kerrygold Irish Butter', price:6.95, img:'images/product_butter_1775075071461.png', badge:'discount', badgeLabel:'Bulk Discount' },
+      { id:'p4', dept:'produce', name:'Seasonal Veggie Box', price:18.00, img:'images/category_produce_1775074949501.png', badge:'', badgeLabel:'' },
+      { id:'p5', dept:'produce', name:'Fresh Dragonfruit', price:8.20, img:'images/hero_groceries_1775074927766.png', badge:'tropical', badgeLabel:'Tropical' },
+      { id:'p6', dept:'produce', name:'Estate Grown Carrots', price:2.99, img:'images/hero_groceries_1775074927766.png', badge:'', badgeLabel:'' },
+      { id:'p7', dept:'produce', name:'Premium Gold Pineapple', price:6.50, img:'images/hero_groceries_1775074927766.png', badge:'', badgeLabel:'' },
+      { id:'p8', dept:'produce', name:'Local Sweet Strawberries', price:7.99, img:'images/hero_groceries_1775074927766.png', badge:'', badgeLabel:'' },
+      { id:'p9', dept:'meats', name:'Grass-Fed Ribeye Steak', price:24.99, img:'images/category_produce_1775074949501.png', badge:'', badgeLabel:'' },
+      { id:'p10', dept:'meats', name:'Free-Range Chicken Breast', price:11.50, img:'images/category_produce_1775074949501.png', badge:'discount', badgeLabel:'Bulk Discount' },
+      { id:'p11', dept:'bakery', name:'Island Bakery Sourdough', price:8.50, img:'images/category_bakery_1775074978684.png', badge:'', badgeLabel:'' },
+      { id:'p12', dept:'bakery', name:'Artisan Baguette', price:4.25, img:'images/category_bakery_1775074978684.png', badge:'', badgeLabel:'' },
+      { id:'p13', dept:'spirits', name:'Island Reserve 15yr Rum', price:58.00, img:'images/category_island_spirits_1775074964773.png', badge:'', badgeLabel:'' },
+      { id:'p14', dept:'spirits', name:'Tropical Mai Tai Kit', price:32.00, img:'images/category_island_spirits_1775074964773.png', badge:'tropical', badgeLabel:'Tropical' },
+      { id:'p15', dept:'pantry', name:'Gourmet Snack Box', price:22.50, img:'images/category_snacks_1775074997008.png', badge:'', badgeLabel:'' },
+      { id:'p16', dept:'pantry', name:'Artisan Raspberry Jam', price:12.00, img:'images/product_butter_1775075071461.png', badge:'', badgeLabel:'' },
+    ];
+
+    let currentDept = 'produce';
+    let displayCount = 8;
+    let filteredProducts = [];
+
+    function filterDept(el, dept) {
+      document.querySelectorAll('.dept-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      currentDept = dept;
+      displayCount = 8;
+
+      const titles = {
+        produce: ['Fresh Produce', 'Sourced daily from local and global premium growers.'],
+        meats: ['Premium Meats', 'Hand-selected cuts from island-trusted farms.'],
+        bakery: ['Bakery', 'Baked fresh every morning by local artisans.'],
+        spirits: ['Island Spirits', 'Premium rums, wines and tropical cocktail kits.'],
+        pantry: ['Pantry Essentials', 'Stock up on the finest imported and local pantry goods.'],
+      };
+      document.getElementById('dept-title').textContent = titles[dept][0];
+      document.getElementById('dept-desc').textContent = titles[dept][1];
+      applyFilters();
+    }
+
+    function filterPrice() { applyFilters(); }
+
+    function applyFilters() {
+      const minP = parseFloat(document.getElementById('price-min').value) || 0;
+      const maxP = parseFloat(document.getElementById('price-max').value) || Infinity;
+      const onSale = document.getElementById('filter-sale').checked;
+      const bulk = document.getElementById('filter-bulk').checked;
+      const exclusive = document.getElementById('filter-exclusive').checked;
+
+      filteredProducts = PRODUCTS.filter(p => {
+        if (p.dept !== currentDept) return false;
+        if (p.price < minP || p.price > maxP) return false;
+        if (onSale && !p.oldPrice) return false;
+        if (bulk && p.badge !== 'discount') return false;
+        if (exclusive && p.badge !== 'tropical') return false;
+        return true;
+      });
+      sortProducts();
+    }
+
+    function sortProducts() {
+      const sort = document.getElementById('sort-select').value;
+      const arr = [...filteredProducts];
+      if (sort === 'priceLow') arr.sort((a,b) => a.price - b.price);
+      else if (sort === 'priceHigh') arr.sort((a,b) => b.price - a.price);
+      renderProducts(arr);
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('product-grid');
+      const showing = document.getElementById('showing-text');
+      const visible = products.slice(0, displayCount);
+      grid.innerHTML = '';
+      visible.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badgeLabel}</span>` : ''}
+          <img class="product-card-img" src="${p.img}" alt="${p.name}" loading="lazy" />
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">$${p.price.toFixed(2)} ${p.oldPrice ? `<span class="product-price-old">$${p.oldPrice.toFixed(2)}</span>` : ''}</div>
+            <button class="add-to-cart-btn" onclick="addToCart({id:'${p.id}',name:'${p.name}',price:${p.price},img:'${p.img}'})">Add to Cart</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      showing.textContent = `Showing ${visible.length} of ${products.length} island-fresh products`;
+      document.getElementById('load-more-btn').style.display = visible.length < products.length ? 'inline-block' : 'none';
+    }
+
+    function loadMore() {
+      displayCount += 4;
+      applyFilters();
+    }
+
+    // Init
+    applyFilters();
+
+    // URL search param
+    const urlParams = new URLSearchParams(window.location.search);
+    const q = urlParams.get('q');
+    if (q) {
+      document.getElementById('search-input').value = q;
+      showToast(`Showing results for "${q}"`);
+    }
+  </script>
+</body>
+</html>

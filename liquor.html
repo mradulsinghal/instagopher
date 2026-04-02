@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Island Spirits &amp; Liquor – InstaGopher</title>
+  <meta name="description" content="Premium rums, wines, cocktail kits and island spirits delivered to your door. InstaGopher Liquor – the finest Caribbean selection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .age-banner {
+      background: var(--navy);
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 10px 24px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .age-banner span { color: #fbbf24; font-weight: 700; }
+    .spirits-grid { max-width: 1200px; margin: 0 auto; padding: 56px 24px; }
+    .spirits-grid h2 { font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:800; color:var(--navy); margin-bottom:8px; }
+    .spirits-grid p { color:var(--gray); margin-bottom:36px; }
+    .spirits-category-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; }
+    .spirits-tab {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 2px solid #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark-gray);
+      background: var(--white);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .spirits-tab:hover, .spirits-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+    .cocktail-promo {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      border-radius: 24px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin: 0 24px 56px;
+      max-width: 1152px;
+      margin-left: auto;
+      margin-right: auto;
+      flex-wrap: wrap;
+    }
+    .cocktail-promo img { width: 180px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); flex-shrink:0; }
+    .cocktail-promo-text { flex: 1; color: var(--white); }
+    .cocktail-promo-text h2 { font-family:'Outfit',sans-serif; font-size:1.8rem; font-weight:800; margin-bottom:12px; }
+    .cocktail-promo-text p { color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:24px; font-size:0.95rem; }
+    .cocktail-tag { display:inline-block; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); color:rgba(255,255,255,0.9); font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:50px; margin-bottom:14px; border:1px solid rgba(255,255,255,0.2); text-transform:uppercase; letter-spacing:0.08em; }
+  </style>
+</head>
+<body>
+
+  <div class="age-banner">🔞 Please drink responsibly. You must be <span>21 years or older</span> to purchase alcohol from InstaGopher.</div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" id="logo-link">
+        <span class="logo-icon">🐿</span>
+        <span class="logo-text">INSTAGOPHER</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="groceries.html" class="nav-link" id="nav-groceries">Groceries</a>
+        <a href="liquor.html" class="nav-link active" id="nav-liquor">Liquor</a>
+        <a href="how-it-works.html" class="nav-link" id="nav-how">How It Works</a>
+        <a href="delivery.html" class="nav-link" id="nav-delivery">Delivery</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-bar" id="search-bar">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search island favorites..." id="search-input" />
+        </div>
+        <button class="icon-btn cart-btn" id="cart-btn" onclick="toggleCart()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Basket</h2>
+      <button class="cart-close" onclick="toggleCart()" id="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your basket is currently empty.</p>
+        <a href="groceries.html" class="btn-primary" onclick="toggleCart()">Start Shopping</a>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-total-price">$0.00</strong></div>
+      <button class="btn-primary full-width" id="checkout-btn">Checkout Now</button>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="liquor-hero">
+    <div class="hero-badge" style="margin-bottom:24px;display:inline-flex;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.25);">🍹 Caribbean's Finest Selection</div>
+    <h1>Island Spirits &amp; Liquor</h1>
+    <p>Discover the finest rums, wines, cocktail kits and tropical spirits — delivered ice-cold, right to your door.</p>
+    <a href="#spirits-shop" class="btn-white" id="explore-btn">Explore Collection</a>
+  </section>
+
+  <!-- COCKTAIL PROMO -->
+  <div style="padding-top:56px">
+    <div class="cocktail-promo">
+      <img src="images/category_island_spirits_1775074964773.png" alt="Island cocktail" />
+      <div class="cocktail-promo-text">
+        <span class="cocktail-tag">🌴 Island Special</span>
+        <h2>Pre-Mix Your<br/>Vacation Bar</h2>
+        <p>Flying in for a vacation? Pre-order your full bar setup and have everything chilled and ready when you land. Mai Tais, Dark &amp; Stormys, Rum Punches — island life starts the moment you arrive.</p>
+        <a href="#spirits-shop" class="btn-white" id="promo-shop-btn">Shop Cocktail Kits</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPIRITS GRID -->
+  <div class="spirits-grid" id="spirits-shop">
+    <h2>Our Collection</h2>
+    <p>Over 200 hand-sourced labels from the Caribbean and beyond.</p>
+    <div class="spirits-category-tabs">
+      <button class="spirits-tab active" onclick="filterSpirits(this,'all')" id="tab-all">All</button>
+      <button class="spirits-tab" onclick="filterSpirits(this,'rum')" id="tab-rum">Rum</button>
+      <button class="spirits-tab" onclick="filterSpirits(this,'wine')" id="tab-wine">Wine</button>
+      <button class="spirits-tab" onclick="filterSpirits(this,'cocktail')" id="tab-cocktail">Cocktail Kits</button>
+      <button class="spirits-tab" onclick="filterSpirits(this,'beer')" id="tab-beer">Beer</button>
+    </div>
+    <div class="product-grid" id="spirits-product-grid"></div>
+  </div>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-icon">🐿</span><span>INSTAGOPHER</span></div>
+        <p>© 2024 InstaGopher. Delivering the Bahamian Lifestyle. Must be 21+ to purchase alcohol.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">Reliable Delivery</a>
+        <a href="how-it-works.html">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Contact: +1-242-820-FOOD</a>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#" class="social-btn" id="facebook-btn">f</a>
+          <a href="#" class="social-btn" id="instagram-btn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const SPIRITS = [
+      { id:'s1', cat:'rum', name:'Island Reserve 15yr Rum', price:58.00, img:'images/category_island_spirits_1775074964773.png', badge:'tropical', badgeLabel:'Tropical' },
+      { id:'s2', cat:'cocktail', name:'Tropical Mai Tai Kit', price:32.00, img:'images/category_island_spirits_1775074964773.png', badge:'', badgeLabel:'' },
+      { id:'s3', cat:'rum', name:'Nassau Premium Dark Rum', price:42.00, img:'images/category_island_spirits_1775074964773.png', badge:'', badgeLabel:'' },
+      { id:'s4', cat:'wine', name:'Rosé d\'Ile – White Wine', price:28.00, img:'images/category_island_spirits_1775074964773.png', badge:'', badgeLabel:'' },
+      { id:'s5', cat:'cocktail', name:'Dark & Stormy Kit', price:29.00, img:'images/category_island_spirits_1775074964773.png', badge:'discount', badgeLabel:'Bulk Discount' },
+      { id:'s6', cat:'beer', name:'Island Lager 12-Pack', price:22.00, img:'images/category_island_spirits_1775074964773.png', badge:'', badgeLabel:'' },
+      { id:'s7', cat:'rum', name:'Coconut Rum Infusion', price:36.00, img:'images/category_island_spirits_1775074964773.png', badge:'limited', badgeLabel:'Limited Time' },
+      { id:'s8', cat:'wine', name:'Bahamian Mango Moscato', price:24.00, img:'images/category_island_spirits_1775074964773.png', badge:'tropical', badgeLabel:'Tropical' },
+    ];
+
+    let currentCat = 'all';
+    function filterSpirits(el, cat) {
+      document.querySelectorAll('.spirits-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      currentCat = cat;
+      renderSpirits();
+    }
+
+    function renderSpirits() {
+      const grid = document.getElementById('spirits-product-grid');
+      const products = currentCat === 'all' ? SPIRITS : SPIRITS.filter(s => s.cat === currentCat);
+      grid.innerHTML = '';
+      products.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badgeLabel}</span>` : ''}
+          <img class="product-card-img" src="${p.img}" alt="${p.name}" />
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">$${p.price.toFixed(2)}</div>
+            <button class="add-to-cart-btn" onclick="addToCart({id:'${p.id}',name:'${p.name}',price:${p.price},img:'${p.img}'})">Add to Cart</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    renderSpirits();
+  </script>
+</body>
+</html>

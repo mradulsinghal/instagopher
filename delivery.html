@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Info – InstaGopher</title>
+  <meta name="description" content="InstaGopher delivery areas and zones in Nassau, Paradise Island and beyond. Same-day and scheduled delivery options." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .zones-section { max-width: 900px; margin: 0 auto; padding: 60px 24px; }
+    .zones-section h2 { font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:800; color:var(--navy); text-align:center; margin-bottom:12px; }
+    .zones-section .sub { text-align:center; color:var(--gray); margin-bottom:40px; }
+    .zone-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    @media(max-width:768px){ .zone-cards { grid-template-columns:1fr; } }
+    .zone-card { background:var(--white); border:1px solid #e8eef6; border-radius:16px; padding:28px 22px; box-shadow:var(--shadow-sm); transition:all var(--transition); }
+    .zone-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+    .zone-icon { font-size:2rem; margin-bottom:14px; }
+    .zone-card h3 { font-family:'Outfit',sans-serif; font-weight:700; color:var(--navy); margin-bottom:8px; }
+    .zone-card p { font-size:0.85rem; color:var(--gray); line-height:1.7; margin-bottom:16px; }
+    .zone-time { display:inline-flex; align-items:center; gap:6px; background:rgba(29,78,216,0.08); color:var(--blue); font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:50px; }
+    .pricing-table { max-width: 700px; margin: 0 auto 60px; padding: 0 24px; }
+    .pricing-table h2 { font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; color:var(--navy); margin-bottom:24px; text-align:center; }
+    .price-row { display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-radius:10px; margin-bottom:8px; background:var(--off-white); font-size:0.9rem; }
+    .price-row:nth-child(even) { background:var(--white); border:1px solid #e8eef6; }
+    .price-row strong { color:var(--navy); }
+    .price-row span { color:var(--blue); font-weight:700; }
+    .schedule-section { background:linear-gradient(135deg,var(--navy),var(--navy-mid)); padding:60px 24px; text-align:center; color:var(--white); }
+    .schedule-section h2 { font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:800; margin-bottom:16px; }
+    .schedule-section p { color:rgba(255,255,255,0.75); max-width:500px; margin:0 auto 36px; line-height:1.8; }
+    .schedule-form { max-width:480px; margin:0 auto; }
+    .schedule-form input, .schedule-form select {
+      width:100%; padding:14px 18px; border-radius:10px; border:1px solid rgba(255,255,255,0.2);
+      background:rgba(255,255,255,0.1); color:var(--white); font-size:0.9rem;
+      margin-bottom:14px; outline:none; transition:border-color var(--transition);
+    }
+    .schedule-form input::placeholder { color:rgba(255,255,255,0.5); }
+    .schedule-form input:focus, .schedule-form select:focus { border-color:rgba(255,255,255,0.6); }
+    .schedule-form select option { color:var(--text); background:var(--white); }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" id="logo-link">
+        <span class="logo-icon">🐿</span>
+        <span class="logo-text">INSTAGOPHER</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="groceries.html" class="nav-link" id="nav-groceries">Groceries</a>
+        <a href="liquor.html" class="nav-link" id="nav-liquor">Liquor</a>
+        <a href="how-it-works.html" class="nav-link" id="nav-how">How It Works</a>
+        <a href="delivery.html" class="nav-link active" id="nav-delivery">Delivery</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-bar" id="search-bar">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search island favorites..." id="search-input" />
+        </div>
+        <button class="icon-btn cart-btn" id="cart-btn" onclick="toggleCart()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Basket</h2>
+      <button class="cart-close" onclick="toggleCart()" id="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your basket is currently empty.</p>
+        <a href="groceries.html" class="btn-primary" onclick="toggleCart()">Start Shopping</a>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-total-price">$0.00</strong></div>
+      <button class="btn-primary full-width" id="checkout-btn">Checkout Now</button>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="delivery-hero">
+    <div class="hero-badge" style="display:inline-flex;margin-bottom:24px;">🚚 Island-Wide Coverage</div>
+    <h1>Delivery to Your Door</h1>
+    <p>Whether you're in Nassau, Paradise Island, or your private villa — InstaGopher gets there fast. Schedule in advance or order on-demand, 7 days a week.</p>
+  </section>
+
+  <!-- QUICK STATS -->
+  <section class="stats-bar" style="background:var(--off-white)">
+    <div class="container">
+      <div class="stat-item"><div class="stat-icon">⏱️</div><div><div class="stat-value">2 Hours</div><div class="stat-label">Express delivery available</div></div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-icon">📅</div><div><div class="stat-value">14 Days</div><div class="stat-label">Plan deliveries in advance</div></div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-icon">🆓</div><div><div class="stat-value">Free Delivery</div><div class="stat-label">On orders over $75</div></div></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><div class="stat-icon">📍</div><div><div class="stat-value">All Nassau</div><div class="stat-label">Including Paradise Island</div></div></div>
+    </div>
+  </section>
+
+  <!-- DELIVERY ZONES -->
+  <section class="zones-section">
+    <h2>Delivery Zones</h2>
+    <p class="sub">We cover the most popular areas across Nassau and the surrounding islands.</p>
+    <div class="zone-cards">
+      <div class="zone-card">
+        <div class="zone-icon">🌴</div>
+        <h3>Nassau Central</h3>
+        <p>Downtown Nassau, Bay Street, Cable Beach and surrounding neighborhoods. Our most frequent delivery zone.</p>
+        <div class="zone-time">⚡ 1–2 Hours</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-icon">🏝️</div>
+        <h3>Paradise Island</h3>
+        <p>Atlantis resort area, all private villas, marina docks and hotels on Paradise Island.</p>
+        <div class="zone-time">⚡ 2–3 Hours</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-icon">⛵</div>
+        <h3>Marina & Yacht</h3>
+        <p>Delivering directly to the marina. Just let us know your slip number and we'll handle the rest.</p>
+        <div class="zone-time">📅 Scheduled</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING TABLE -->
+  <div class="pricing-table">
+    <h2>Delivery Pricing</h2>
+    <div class="price-row"><strong>Orders over $75</strong><span>FREE Delivery</span></div>
+    <div class="price-row"><strong>Orders $40–$75</strong><span>$4.99 Flat Rate</span></div>
+    <div class="price-row"><strong>Orders under $40</strong><span>$7.99 Flat Rate</span></div>
+    <div class="price-row"><strong>Express 2-Hour Delivery</strong><span>+$9.99</span></div>
+    <div class="price-row"><strong>Marina / Yacht Delivery</strong><span>Custom Quote</span></div>
+  </div>
+
+  <!-- SCHEDULE DELIVERY -->
+  <section class="schedule-section" id="schedule-section">
+    <h2>Schedule Your Delivery</h2>
+    <p>Leave the fridge-stocking to us. Schedule up to 14 days in advance — perfect for vacation arrivals.</p>
+    <div class="schedule-form">
+      <input type="text" placeholder="Your name" id="schedule-name" />
+      <input type="text" placeholder="Delivery address or villa / marina" id="schedule-address" />
+      <input type="date" id="schedule-date" />
+      <select id="schedule-time">
+        <option value="">Select a delivery window</option>
+        <option>8am – 10am</option>
+        <option>10am – 12pm</option>
+        <option>12pm – 2pm</option>
+        <option>2pm – 5pm</option>
+        <option>5pm – 7pm</option>
+      </select>
+      <button class="btn-white full-width" id="schedule-submit-btn" onclick="scheduleDelivery()">Request Delivery Slot</button>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-icon">🐿</span><span>INSTAGOPHER</span></div>
+        <p>© 2024 InstaGopher. Delivering the Bahamian Lifestyle.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">Reliable Delivery</a>
+        <a href="how-it-works.html">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Contact: +1-242-820-FOOD</a>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#" class="social-btn" id="facebook-btn">f</a>
+          <a href="#" class="social-btn" id="instagram-btn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function scheduleDelivery() {
+      const name = document.getElementById('schedule-name').value.trim();
+      const address = document.getElementById('schedule-address').value.trim();
+      const date = document.getElementById('schedule-date').value;
+      const time = document.getElementById('schedule-time').value;
+      if (!name || !address || !date || !time) {
+        showToast('Please fill in all fields to schedule a delivery.');
+        return;
+      }
+      showToast(`🎉 Delivery scheduled for ${date} (${time}), ${name}!`, 'success');
+      document.getElementById('schedule-name').value = '';
+      document.getElementById('schedule-address').value = '';
+      document.getElementById('schedule-date').value = '';
+      document.getElementById('schedule-time').value = '';
+    }
+  </script>
+</body>
+</html>
